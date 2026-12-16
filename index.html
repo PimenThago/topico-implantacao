@@ -119,7 +119,7 @@ tr.det td{background:var(--bg);padding:16px 18px}
    <p class="err" id="le" role="alert"></p>
   </form>
  </div>
- <div class="rod">Desenvolvido por <b style="color:#fff">Thiago Daud</b> · NoPaper Cloud</div>
+ <div class="rod">Pensado e projetado por <b style="color:#fff">Thiago Daud</b>Implantação  · NoPaper Cloud</div>
 </section>
 
 <div id="app" hidden></div>
@@ -184,7 +184,7 @@ ${G?`<section class="sec" id="pend"><div class="head"><h2>O que falta resolver</
 <div class="tools"><input id="q" type="search" placeholder="Filtrar por número ou assunto" aria-label="Filtrar"><select id="fs" aria-label="Situação"><option value="">Todas as situações</option>${GO.map(g=>`<option value="${g}">${esc(GL[g])}</option>`).join('')}</select></div>
 <div class="cnt" id="cnt"></div><div class="tw"><table><thead><tr><th>Ponto</th><th>Situação</th><th>Assunto</th><th class="hide-s">Aberto em</th><th>Último retorno</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
 </div></main>
-<footer class="ft"><div class="w"><div>Desenvolvido por <b>Thiago Daud</b></div><span>NoPaper Cloud · Câmara Municipal de Linhares · 2026</span></div></footer>`;
+<footer class="ft"><div class="w"><div>Pensado e projetado por <b>Thiago Daud</b></div><span>NoPaper Cloud · Câmara Municipal de Linhares · 2026</span></div></footer>`;
  $('#sair').onclick=()=>{try{sessionStorage.removeItem('tci')}catch(_){}location.reload()};
  const go=id=>document.getElementById(id).scrollIntoView();
  // nav
