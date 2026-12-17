@@ -151,7 +151,7 @@ try{const s=sessionStorage.getItem('tci');if(s)render(JSON.parse(s))}catch(_){}
 function render(D){
  $('#login').hidden=true;const A=$('#app');A.hidden=false;
  const G=D.view==='gestor';
- const GL=G?{ok:'Concluído',val:'Aguardando validação',and:'Em andamento',imp:'Impedimento / pendente'}:{ok:'Concluído',val:'Em validação',and:'Em correção',imp:'Em definição'};
+ const GL=G?{ok:'Concluído',val:'Aguardando validação',and:'Em andamento',imp:'Impedimento / pendente'}:{ok:'Concluído',val:'Em validação',and:'Em andamento',imp:'Em definição'};
  const GC={ok:'var(--c1)',val:'var(--c3)',and:'var(--c2)',imp:'var(--y)'};
  const GO=['ok','val','and','imp'];
  const P=D.pontos,cnt=g=>P.filter(p=>p.g===g).length;
@@ -159,7 +159,7 @@ function render(D){
  const pn=n=>'Ponto '+String(n).padStart(2,'0');
  const pill=g=>`<span class="pill g-${g}">${esc(GL[g])}</span>`;
  const abertos=P.filter(p=>p.g!=='ok');
- const ages=G?['Implantação','Cliente','Desenvolvimento']:[];
+ const ages=G?['Implantação','Cliente','Desenvolvimento / Processos']:[];
  A.innerHTML=`
 <header class="top"><div class="w"><div class="brand"><img src="${LOGO}" alt="NoPaper Cloud"><span>${esc(D.contexto)}</span><button id="sair" type="button">Sair</button></div></div>
 <div class="w hw"><div><h1>${esc(D.cliente[0])} <span>${esc(D.cliente[1])}</span></h1><p>${esc(D.lead)}</p></div>
@@ -169,7 +169,7 @@ function render(D){
 <main><div class="w">
 <details class="help" id="ajuda"><summary><span class="q">?</span><span><b>Como usar e como ler</b><small>Clique para ver como usar a busca, os atalhos e o que cada situação significa.</small></span><span class="chev" aria-hidden="true">▾</span></summary><div class="hb">
 <div class="card"><h3>Como usar o painel</h3><ul class="foot"><li>Use a busca no alto para achar um ponto pelo número ou pelo assunto. A tecla / leva direto à busca.</li><li>Os botões ao lado da busca levam a cada parte do painel.</li><li>Clique num número, numa fatia do gráfico ou num retorno para abrir a lista já filtrada.</li><li>Na lista, clique numa linha para ver os detalhes do ponto.</li></ul></div>
-<div class="card"><h3>Como ler</h3><ul class="foot">${GO.map(g=>`<li><b>${esc(GL[g])}</b>: ${esc({ok:G?'tópico resolvido ou encerrado (pode ter pendência em backlog).':'ponto resolvido.',val:G?'correção feita; falta a conferência da equipe ou a confirmação do cliente.':'correção feita, falta a conferência final.',and:G?'correção em desenvolvimento, teste ou resolvida em parte.':'a equipe técnica está trabalhando na correção.',imp:G?'depende de decisão do cliente ou está travado por impedimento técnico.':'depende de uma definição em conjunto com a Câmara.'}[g])}</li>`).join('')}</ul></div>
+<div class="card"><h3>Como ler</h3><ul class="foot">${GO.map(g=>`<li><b>${esc(GL[g])}</b>: ${esc({ok:G?'tópico resolvido ou encerrado (pode ter pendência em backlog).':'ponto resolvido.',val:G?'correção feita; falta a conferência da equipe ou a confirmação do cliente.':'correção feita, falta a conferência final.',and:G?'correção em desenvolvimento, teste ou resolvida em parte.':'a equipe está trabalhando no ponto.',imp:G?'depende de decisão do cliente ou está travado por impedimento técnico.':'depende de uma definição em conjunto com a Câmara.'}[g])}</li>`).join('')}</ul></div>
 <div class="card"><h3>De onde vêm os dados</h3><p class="mute" style="margin:0">${esc(D.fonte)}. ${G?'Cada ponto corresponde a um tópico [CM LINHARES] no Discord.':'Os pontos são os assuntos tratados pela equipe de implantação.'}</p></div>
 </div></details>
 <section class="kpis" id="visao"></section>
@@ -192,7 +192,7 @@ ${G?`<section class="sec" id="pend"><div class="head"><h2>O que falta resolver</
  $('#nav').innerHTML=N.map(n=>`<a href="#${n[0]}" class="${n[3]?'y':''}">${esc(n[1])}${n[2]!=null?` <b>${n[2]}</b>`:''}</a>`).join('');
  $('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash==='#ajuda')$('#ajuda').open=true});
  // kpis
- const K=[['k',P.length,'pontos registrados',''],['',cnt('ok'),G?'concluídos':'concluídos','ok'],['y',cnt('val'),G?'aguardando validação':'em validação','val'],['',cnt('and'),G?'em andamento':'em correção','and'],['',cnt('imp'),G?'com impedimento ou pendentes do cliente':'em definição com a Câmara','imp']];
+ const K=[['k',P.length,'pontos registrados',''],['',cnt('ok'),G?'concluídos':'concluídos','ok'],['y',cnt('val'),G?'aguardando validação':'em validação','val'],['',cnt('and'),'em andamento','and'],['',cnt('imp'),G?'com impedimento ou pendentes do cliente':'em definição com a Câmara','imp']];
  $('#visao').innerHTML=K.map((k,i)=>`<button class="card kpi ${k[0]}" data-g="${k[3]}"><b>${k[1]}</b><span>${esc(k[2])}</span></button>`).join('');
  $('#visao').addEventListener('click',e=>{const b=e.target.closest('.kpi');if(b){$('#fs').value=b.dataset.g;drawL();go('lista')}});
  // donut
