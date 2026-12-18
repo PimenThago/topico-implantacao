@@ -218,7 +218,7 @@ ${G?`<section class="sec" id="pend"><div class="head"><h2>O que falta resolver</
  // pendências (gestor)
  let cur=0;
  function showTab(i){if(!G)return;cur=i;[...$('#tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  const rs=abertos.filter(p=>p.age===ages[i]).sort((a,b)=>a.n-b.n);
+  const rs=abertos.filter(p=>p.age===ages[i]).sort((a,b)=>(b.fix?1:0)-(a.fix?1:0)||a.n-b.n);
   $('#tbp').innerHTML=rs.map(p=>`<tr class="r" data-n="${p.n}"><td class="num">${String(p.n).padStart(2,'0')}</td><td>${pill(p.g)}</td><td>${esc(p.t)}</td><td>${esc(p.p)}</td><td class="hide-s mute">${esc(p.r)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Nada pendente aqui.</td></tr>';}
  if(G){$('#tabs').innerHTML=ages.map((a,i)=>`<button role="tab">${esc(a)}<b>${abertos.filter(p=>p.age===a).length}</b></button>`).join('');[...$('#tabs').children].forEach((b,i)=>b.onclick=()=>showTab(i));showTab(0);
   $('#tbp').addEventListener('click',e=>{const r=e.target.closest('tr.r');if(r)openP(+r.dataset.n)});}
